@@ -1,0 +1,25 @@
+name: "Test ARC Runner"
+
+  on:
+    workflow_dispatch:
+
+  jobs:
+    test:
+      runs-on: arc-runner-set
+      steps:
+        - name: Hello from ARC
+          run: |
+            echo "ARC runner is working!"
+            echo "Runner name: $RUNNER_NAME"
+            echo "Runner OS: $RUNNER_OS"
+            echo "Hostname: $(hostname)"
+            echo "Date: $(date)"
+
+        - name: System info
+          run: |
+            echo "--- CPU ---"
+            nproc
+            echo "--- Memory ---"
+            free -h
+            echo "--- Disk ---"
+            df -h /
